@@ -60,10 +60,16 @@ public class InstalledPackageService {
 
 	public List<String[]> getInstalledOn(String name, String version, boolean invert) {
 		List<String[]> result = new ArrayList<String[]>();
+                String search = name.replace('%', ' ')
+                                    .replace('_', ' ')
+                                    .replace('\\', ' ')
+                                    .replace('*', '%')
+                                    .replace('?', '_');
 		try {
 			GenericRawResults<String[]> rawResults;
-			final String sqlText = "SELECT host.name, installed_pkg.vers_local FROM host, installed_pkg"
-					+ " WHERE installed_pkg.name = ? ";
+			final String sqlText = "SELECT host.name, installed_pkg.name, installed_pkg.vers_local"
+                                        + " FROM host, installed_pkg"
+					+ " WHERE installed_pkg.name LIKE ? ";
 			final String sqlEnd = " AND host.id = installed_pkg.host ORDER BY host.name";
 			String versionClause = "";
 
@@ -72,9 +78,9 @@ public class InstalledPackageService {
 					versionClause = " AND installed_pkg.vers_local = ? ";
 				else
 					versionClause = " AND installed_pkg.vers_local <> ? ";
-				rawResults = dao.queryRaw(sqlText + versionClause + sqlEnd, name, version);
+				rawResults = dao.queryRaw(sqlText + versionClause + sqlEnd, search, version);
 			} else {
-				rawResults = dao.queryRaw(sqlText + sqlEnd, name);
+				rawResults = dao.queryRaw(sqlText + sqlEnd, search);
 			}
 
 			result = rawResults.getResults();

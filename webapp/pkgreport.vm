@@ -68,10 +68,14 @@
 <label for="version">Paketversion</label><input type="text" name="version" id="version" value="$!params.version"><br>
 <label for="invert">Umkehren</label><input type="checkbox" name="invert" $invertenabled><br>
 </form>
+#if($params.key)
 #if($params.version)
 #set($res = $instpackages.getInstalledOn($params.key, $params.version, $invert))
 #else
 #set($res = $instpackages.getInstalledOn($params.key, "", $invert))
+#end
+#else
+#set($res = [])
 #end
 <hr>
 <div class="tbl">
@@ -79,13 +83,13 @@
 <caption>$title</caption>
 <thead>
 <tr>
-<th>Host</th><th>Paketversion</th>
+<th>Host</th><th>Paket</th><th>Version</th>
 </tr>
 </thead>
 <tbody>
 #foreach($r in $res)
 <tr>
-<td>$r[0]</td><td>$r[1]</td>
+<td>$r[0]</td><td>$r[1]</td><td>$r[2]</td>
 </tr>
 #end
 </tbody>
