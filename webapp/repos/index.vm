@@ -175,7 +175,7 @@
 
 	$(document).ready(function () {
 
-#js_create_grid("columns")
+#js_create_grid("columns", true)
 		grid.registerPlugin(new Slick.AutoTooltips());
 		dataView.onRowsChanged.subscribe(enable_buttons);
 		grid.onSelectedRowsChanged.subscribe(enable_buttons);

@@ -2,9 +2,11 @@
 #set ($factory = $repos)
 #set ($Integer = 0)
 #set ($module = "repos")
-#set ($r = $factory.getById($Integer.parseInt($params.key)))
+#foreach($repoid in $params.getValues("key[]"))
+#set ($r = $factory.getById($Integer.parseInt($repoid)))
 #if ($r)
 #set($r.action='M')
 #set($r = $factory.save($r))
+#end
 #end
 ##return_to_index($module)

@@ -5,8 +5,11 @@
 #set ($pro=$profiles.getById($Integer.parseInt($params.profile)))
 #set ($rs = $repos.getAllByProfile($pro))
 #else
-#set ($obj=$factory.getById($Integer.parseInt($params.key)))
-#set ($rs = [ $obj ])
+#set ($rs = [])
+#foreach($repoid in $params.getValues("key[]"))
+#set ($obj=$factory.getById($Integer.parseInt($repoid)))
+$rs.add($obj)
+#end
 #end
 #foreach($obj in $rs)
 #if(!$filterByOwner || $request.isUserInRole("$!obj.owner"))
