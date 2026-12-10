@@ -195,3 +195,11 @@
 	background:#e05050;
 	border-radius:8px;
 }
+
+.ui-layout-pane-north {
+	overflow-y: clip;
+}
+
+.ui-layout-pane-south {
+	overflow-y: clip;
+}

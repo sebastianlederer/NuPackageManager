@@ -52,8 +52,7 @@
 .tbl tr:nth-child(odd) { background-color: white; }
 
 </style>
-<DIV class="ui-layout-north">#parse("menu.vm")<br></DIV>
-<DIV class="ui-layout-center">
+<DIV class="ui-layout-north">#parse("menu.vm")<br>
 #if($params.invert && $params.version)
 #set($invertenabled="checked")
 #set($invert=true)
@@ -61,6 +60,7 @@
 #set($invertenabled="")
 #set($invert=false)
 #end
+<br>
 <br>
 <form method="GET" action="pkgreport.vm">
 <label for="key">Paketname</label><input type="text" name="key" id="key" value="$!params.key">
@@ -78,6 +78,8 @@
 #set($res = [])
 #end
 <hr>
+</DIV>
+<DIV class="ui-layout-center">
 <div class="tbl">
 <table>
 <caption>$title</caption>
